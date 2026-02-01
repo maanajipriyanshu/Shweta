@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Shweta 🥺</title>
+    <style>
+        :root {
+            --primary: #ff4081;
+            --secondary: #7b1fa2;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: #fdf2f8;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            transition: background 1s ease;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 420px;
+            min-height: 450px;
+            position: relative;
+            z-index: 10;
+            border: 2px solid #fce4ec;
+        }
+
+        h2 { color: var(--secondary); font-size: 2rem; margin-bottom: 5px; }
+        p.subtitle { color: #666; margin-bottom: 25px; font-style: italic; }
+
+        .btn-container {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 800;
+            position: absolute;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            transition: transform 0.1s ease;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #ff4081, #f44336);
+            color: white;
+            left: 50%;
+            top: 40px;
+            transform: translateX(-120%);
+            z-index: 100;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: translateX(-120%) scale(1); }
+            14% { transform: translateX(-120%) scale(1.1); }
+            28% { transform: translateX(-120%) scale(1); }
+            42% { transform: translateX(-120%) scale(1.1); }
+            70% { transform: translateX(-120%) scale(1); }
+        }
+
+        #noBtn {
+            background-color: #f5f5f5;
+            color: #999;
+            left: 50%;
+            top: 40px;
+            transform: translateX(20%);
+            transition: all 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Success Screen */
+        .hidden { display: none; }
+        
+        .success-content {
+            animation: bounceIn 0.8s both;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(.9); }
+            100% { transform: scale(1); }
+        }
+
+        .happy-emoji {
+            font-size: 120px;
+            display: block;
+            margin-bottom: 20px;
+            animation: dance 2s infinite;
+        }
+
+        @keyframes dance {
+            0%, 100% { transform: rotate(-10deg) translateY(0); }
+            50% { transform: rotate(10deg) translateY(-20px); }
+        }
+
+        /* Heart Particles */
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fly 3s linear forwards;
+        }
+
+        @keyframes fly {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div id="ask-section">
+            <div style="font-size: 60px;">🥺👉👈</div>
+            <h2>Shweta...</h2>
+            <p class="subtitle">Please forgive me? I promise to be better!</p>
+            
+            <div class="btn-container">
+                <button id="yesBtn">YES! ❤️</button>
+                <button id="noBtn">No 😤</button>
+            </div>
+        </div>
+
+        <div id="success-section" class="hidden success-content">
+            <span class="happy-emoji">💃✨</span>
+            <h1 style="color: #ff4081; font-size: 2.5rem;">YAAAY!</h1>
+            <h3 style="color: #7b1fa2;">The Queen has forgiven me! 👑</h3>
+            <p style="color: #666;">I'm the happiest man alive right now. <br> Thank You, Shweta Ji! 🤍</p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const card = document.getElementById('mainCard');
+
+        // Advanced Runaway Logic
+        function escape() {
+            const cardRect = card.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Strictly keep inside the white card area
+            const padding = 40;
+            const maxX = cardRect.width - btnRect.width - padding;
+            const maxY = cardRect.height - btnRect.height - padding;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            // Move relative to card container
+            noBtn.style.transform = 'none'; // Remove the initial translate
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        noBtn.addEventListener('mouseover', escape);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); escape(); });
+
+        // Success Celebration
+        yesBtn.addEventListener('click', () => {
+            document.getElementById('ask-section').classList.add('hidden');
+            document.getElementById('success-section').classList.remove('hidden');
+            
+            // Background Upgrade
+            document.body.style.background = "linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%)";
+            
+            // Trigger Heart Explosion
+            for(let i=0; i<60; i++) {
+                setTimeout(createHeart, i * 20);
+            }
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['❤️','💖','✨','🌸','💝'][Math.floor(Math.random()*5)];
+            
+            // Start from center
+            heart.style.left = '50vw';
+            heart.style.top = '50vh';
+            
+            // Random destination
+            const tx = (Math.random() - 0.5) * 1000 + 'px';
+            const ty = (Math.random() - 0.5) * 1000 + 'px';
+            heart.style.setProperty('--tx', tx);
+            heart.style.setProperty('--ty', ty);
+            
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
