@@ -1,213 +1,409 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Shweta 🥺</title>
-    <style>
-        :root {
-            --primary: #ff4081;
-            --secondary: #7b1fa2;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>A Declaration — For Shweta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --saffron: #FF9933;
+    --white: #FFFDF8;
+    --green: #128807;
+    --chakra: #0B3B84;
+    --ink: #2b241c;
+    --paper: #FFFBF2;
+    --paper-edge: #eaded0;
+  }
 
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background: #fdf2f8;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            overflow: hidden;
-            transition: background 1s ease;
-        }
+  *{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-        .card {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 40px;
-            border-radius: 30px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
-            text-align: center;
-            width: 420px;
-            min-height: 450px;
-            position: relative;
-            z-index: 10;
-            border: 2px solid #fce4ec;
-        }
+  html, body{
+    height: 100%;
+    margin: 0;
+  }
 
-        h2 { color: var(--secondary); font-size: 2rem; margin-bottom: 5px; }
-        p.subtitle { color: #666; margin-bottom: 25px; font-style: italic; }
+  body{
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,153,51,0.10), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(18,136,7,0.10), transparent 45%),
+      var(--paper);
+    font-family: 'EB Garamond', serif;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
 
-        .btn-container {
-            width: 100%;
-            height: 200px;
-            position: relative;
-            margin-top: 20px;
-        }
+  /* ---------- Certificate card ---------- */
+  .certificate{
+    position: relative;
+    width: min(460px, 100%);
+    background: var(--white);
+    border-radius: 6px;
+    padding: 38px 32px 34px;
+    box-shadow:
+      0 30px 60px -20px rgba(43,36,28,0.25),
+      0 0 0 1px var(--paper-edge);
+    text-align: center;
+  }
 
-        button {
-            padding: 15px 40px;
-            font-size: 1.2rem;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: 800;
-            position: absolute;
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-            transition: transform 0.1s ease;
-        }
+  .ribbon{
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(90deg,
+      var(--saffron) 0%, var(--saffron) 33.3%,
+      var(--white) 33.3%, var(--white) 66.6%,
+      var(--green) 66.6%, var(--green) 100%);
+  }
 
-        #yesBtn {
-            background: linear-gradient(45deg, #ff4081, #f44336);
-            color: white;
-            left: 50%;
-            top: 40px;
-            transform: translateX(-120%);
-            z-index: 100;
-            animation: heartBeat 1.5s infinite;
-        }
+  .frame{
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--paper-edge);
+    border-radius: 3px;
+    pointer-events: none;
+  }
 
-        @keyframes heartBeat {
-            0% { transform: translateX(-120%) scale(1); }
-            14% { transform: translateX(-120%) scale(1.1); }
-            28% { transform: translateX(-120%) scale(1); }
-            42% { transform: translateX(-120%) scale(1.1); }
-            70% { transform: translateX(-120%) scale(1); }
-        }
+  .chakra-seal{
+    width: 56px;
+    height: 56px;
+    margin: 6px auto 14px;
+    display: block;
+    color: var(--chakra);
+    transition: transform 0.6s cubic-bezier(0.68,-0.4,0.27,1.4);
+  }
 
-        #noBtn {
-            background-color: #f5f5f5;
-            color: #999;
-            left: 50%;
-            top: 40px;
-            transform: translateX(20%);
-            transition: all 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
+  .eyebrow{
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin: 0 0 6px;
+  }
 
-        /* Success Screen */
-        .hidden { display: none; }
-        
-        .success-content {
-            animation: bounceIn 0.8s both;
-        }
+  h1{
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 6vw, 1.85rem);
+    line-height: 1.25;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
 
-        @keyframes bounceIn {
-            0% { opacity: 0; transform: scale(.3); }
-            50% { opacity: 1; transform: scale(1.05); }
-            70% { transform: scale(.9); }
-            100% { transform: scale(1); }
-        }
+  h1 em{
+    font-style: italic;
+    color: var(--saffron);
+  }
 
-        .happy-emoji {
-            font-size: 120px;
-            display: block;
-            margin-bottom: 20px;
-            animation: dance 2s infinite;
-        }
+  .subtitle{
+    font-size: 0.98rem;
+    color: #6b6152;
+    font-style: italic;
+    margin: 0 0 22px;
+  }
 
-        @keyframes dance {
-            0%, 100% { transform: rotate(-10deg) translateY(0); }
-            50% { transform: rotate(10deg) translateY(-20px); }
-        }
+  .article{
+    background: linear-gradient(180deg, #fffefb, #fbf6ec);
+    border: 1px solid var(--paper-edge);
+    border-left: 3px solid var(--saffron);
+    border-radius: 4px;
+    padding: 16px 18px;
+    text-align: left;
+    margin-bottom: 26px;
+  }
 
-        /* Heart Particles */
-        .heart {
-            position: absolute;
-            color: #ff4081;
-            font-size: 20px;
-            user-select: none;
-            pointer-events: none;
-            z-index: 1;
-            animation: fly 3s linear forwards;
-        }
+  .article .label{
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--chakra);
+    display: block;
+    margin-bottom: 6px;
+  }
 
-        @keyframes fly {
-            0% { transform: translate(0, 0) scale(1); opacity: 1; }
-            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
-        }
-    </style>
+  .article p{
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.5;
+  }
+
+  .article .stamp-name{
+    font-style: italic;
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn-stage{
+    position: relative;
+    width: 100%;
+    height: 130px;
+  }
+
+  button{
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    padding: 14px 26px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: 600;
+    position: absolute;
+    box-shadow: 0 10px 22px -8px rgba(0,0,0,0.25);
+    touch-action: none;
+  }
+
+  #yesBtn{
+    background: linear-gradient(135deg, var(--saffron), var(--green));
+    color: var(--white);
+    left: 50%;
+    top: 18px;
+    transform: translateX(-108%);
+    z-index: 20;
+    animation: pulse 1.8s infinite;
+  }
+
+  @keyframes pulse{
+    0%, 100% { box-shadow: 0 10px 22px -8px rgba(0,0,0,0.25); }
+    50% { box-shadow: 0 10px 28px -6px rgba(255,153,51,0.55); }
+  }
+
+  #noBtn{
+    background: #f3ede1;
+    color: #9a8f7c;
+    left: 50%;
+    top: 18px;
+    transform: translateX(8%);
+    transition: left 0.28s cubic-bezier(0.34,1.56,0.64,1), top 0.28s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  .hint{
+    font-size: 0.78rem;
+    color: #a89c86;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* ---------- Success state ---------- */
+  .hidden{ display: none; }
+
+  .success{
+    animation: rise 0.7s cubic-bezier(0.2,0.9,0.3,1) both;
+  }
+
+  @keyframes rise{
+    0% { opacity: 0; transform: translateY(18px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .granted-seal{
+    width: 92px;
+    height: 92px;
+    margin: 4px auto 16px;
+    color: var(--chakra);
+    animation: seal-in 0.7s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  @keyframes seal-in{
+    0% { transform: scale(0) rotate(-160deg); opacity: 0; }
+    70% { transform: scale(1.12) rotate(14deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  .success h1{ margin-bottom: 6px; }
+
+  .success .subtitle{ margin-bottom: 20px; }
+
+  .signature-line{
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--paper-edge);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: #6b6152;
+  }
+
+  .signature-line strong{
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-style: normal;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-top: 4px;
+  }
+
+  /* ---------- Confetti ---------- */
+  .confetti-piece{
+    position: fixed;
+    top: -20px;
+    width: 8px;
+    height: 14px;
+    z-index: 5;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(var(--rot)); opacity: 0.9; }
+  }
+
+  @media (max-width: 380px){
+    .certificate{ padding: 30px 20px 26px; }
+    h1{ font-size: 1.3rem; }
+    .btn-stage{ height: 150px; }
+    button{ font-size: 0.78rem; padding: 12px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    #yesBtn{ animation: none; }
+    .granted-seal{ animation: none; }
+    .confetti-piece{ animation: none; display: none; }
+  }
+</style>
 </head>
 <body>
 
-    <div class="card" id="mainCard">
-        <div id="ask-section">
-            <div style="font-size: 60px;">🥺👉👈</div>
-            <h2>Shweta...</h2>
-            <p class="subtitle">Please forgive me? I promise to be better!</p>
-            
-            <div class="btn-container">
-                <button id="yesBtn">YES! ❤️</button>
-                <button id="noBtn">No 😤</button>
-            </div>
-        </div>
+  <main class="certificate" id="card">
+    <div class="ribbon"></div>
+    <div class="frame"></div>
 
-        <div id="success-section" class="hidden success-content">
-            <span class="happy-emoji">💃✨</span>
-            <h1 style="color: #ff4081; font-size: 2.5rem;">YAAAY!</h1>
-            <h3 style="color: #7b1fa2;">The Queen has forgiven me! 👑</h3>
-            <p style="color: #666;">I'm the happiest man alive right now. <br> Thank You, Shweta Ji! 🤍</p>
-        </div>
+    <div id="ask-section">
+      <svg class="chakra-seal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="4" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="2">
+          <line x1="50" y1="8" x2="50" y2="92"/>
+          <line x1="8" y1="50" x2="92" y2="50"/>
+          <line x1="17" y1="17" x2="83" y2="83"/>
+          <line x1="17" y1="83" x2="83" y2="17"/>
+          <line x1="50" y1="8" x2="61" y2="24"/>
+          <line x1="50" y1="8" x2="39" y2="24"/>
+          <line x1="92" y1="50" x2="76" y2="61"/>
+          <line x1="92" y1="50" x2="76" y2="39"/>
+          <line x1="50" y1="92" x2="61" y2="76"/>
+          <line x1="50" y1="92" x2="39" y2="76"/>
+          <line x1="8" y1="50" x2="24" y2="61"/>
+          <line x1="8" y1="50" x2="24" y2="39"/>
+        </g>
+      </svg>
+
+      <p class="eyebrow">On the occasion of Independence Day</p>
+      <h1>A Petition for <em>Freedom</em></h1>
+      <p class="subtitle">Presented to Shweta, with hope and mild desperation</p>
+
+      <div class="article">
+        <span class="label">Article I</span>
+        <p>Let it be known that <span class="stamp-name">Priyanshu</span> hereby petitions for full and unconditional release from the block list, effective immediately, in the spirit of freedom this day commemorates.</p>
+      </div>
+
+      <div class="btn-stage" id="stage">
+        <button id="yesBtn">Grant Independence</button>
+        <button id="noBtn">Reject Petition</button>
+      </div>
+      <p class="hint">tap the seal of approval — the other one has plans of its own</p>
     </div>
 
-    <script>
-        const noBtn = document.getElementById('noBtn');
-        const yesBtn = document.getElementById('yesBtn');
-        const card = document.getElementById('mainCard');
+    <div id="success-section" class="hidden success">
+      <svg class="granted-seal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="4" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="2">
+          <line x1="50" y1="8" x2="50" y2="92"/>
+          <line x1="8" y1="50" x2="92" y2="50"/>
+          <line x1="17" y1="17" x2="83" y2="83"/>
+          <line x1="17" y1="83" x2="83" y2="17"/>
+          <line x1="50" y1="8" x2="61" y2="24"/>
+          <line x1="50" y1="8" x2="39" y2="24"/>
+          <line x1="92" y1="50" x2="76" y2="61"/>
+          <line x1="92" y1="50" x2="76" y2="39"/>
+          <line x1="50" y1="92" x2="61" y2="76"/>
+          <line x1="50" y1="92" x2="39" y2="76"/>
+          <line x1="8" y1="50" x2="24" y2="61"/>
+          <line x1="8" y1="50" x2="24" y2="39"/>
+        </g>
+      </svg>
+      <p class="eyebrow">Granted, this day</p>
+      <h1>Azaadi <em>Mubarak</em> 🇮🇳</h1>
+      <p class="subtitle">Freedom granted. The republic celebrates.</p>
+      <div class="signature-line">
+        With gratitude, always
+        <strong>— Priyanshu</strong>
+      </div>
+    </div>
+  </main>
 
-        // Advanced Runaway Logic
-        function escape() {
-            const cardRect = card.getBoundingClientRect();
-            const btnRect = noBtn.getBoundingClientRect();
+<script>
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const stage = document.getElementById('stage');
 
-            // Strictly keep inside the white card area
-            const padding = 40;
-            const maxX = cardRect.width - btnRect.width - padding;
-            const maxY = cardRect.height - btnRect.height - padding;
+  function dodge(){
+    const stageRect = stage.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    const pad = 4;
 
-            const randomX = Math.floor(Math.random() * maxX);
-            const randomY = Math.floor(Math.random() * maxY);
+    const maxX = Math.max(stageRect.width - btnRect.width - pad, pad);
+    const maxY = Math.max(stageRect.height - btnRect.height - pad, pad);
 
-            // Move relative to card container
-            noBtn.style.transform = 'none'; // Remove the initial translate
-            noBtn.style.left = randomX + 'px';
-            noBtn.style.top = randomY + 'px';
-        }
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
 
-        noBtn.addEventListener('mouseover', escape);
-        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); escape(); });
+    noBtn.style.transform = 'none';
+    noBtn.style.left = randomX + 'px';
+    noBtn.style.top = randomY + 'px';
+  }
 
-        // Success Celebration
-        yesBtn.addEventListener('click', () => {
-            document.getElementById('ask-section').classList.add('hidden');
-            document.getElementById('success-section').classList.remove('hidden');
-            
-            // Background Upgrade
-            document.body.style.background = "linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%)";
-            
-            // Trigger Heart Explosion
-            for(let i=0; i<60; i++) {
-                setTimeout(createHeart, i * 20);
-            }
-        });
+  // Desktop: dodge on hover
+  noBtn.addEventListener('mouseenter', dodge);
 
-        function createHeart() {
-            const heart = document.createElement('div');
-            heart.classList.add('heart');
-            heart.innerHTML = ['❤️','💖','✨','🌸','💝'][Math.floor(Math.random()*5)];
-            
-            // Start from center
-            heart.style.left = '50vw';
-            heart.style.top = '50vh';
-            
-            // Random destination
-            const tx = (Math.random() - 0.5) * 1000 + 'px';
-            const ty = (Math.random() - 0.5) * 1000 + 'px';
-            heart.style.setProperty('--tx', tx);
-            heart.style.setProperty('--ty', ty);
-            
-            document.body.appendChild(heart);
-            setTimeout(() => heart.remove(), 3000);
-        }
-    </script>
+  // Mobile: dodge on touch, and prevent the touch from also firing a click
+  noBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    dodge();
+  }, { passive: false });
+
+  // Belt-and-suspenders: if it's ever tapped/clicked directly, still dodge instead of doing nothing
+  noBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    dodge();
+  });
+
+  yesBtn.addEventListener('click', () => {
+    document.getElementById('ask-section').classList.add('hidden');
+    document.getElementById('success-section').classList.remove('hidden');
+    launchConfetti();
+  });
+
+  function launchConfetti(){
+    const colors = ['#FF9933', '#FFFDF8', '#128807', '#0B3B84'];
+    const count = 70;
+    for (let i = 0; i < count; i++){
+      setTimeout(() => {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+        piece.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4200);
+      }, i * 18);
+    }
+  }
+</script>
 </body>
 </html>
