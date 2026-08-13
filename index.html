@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>A Declaration — For Shweta</title>
+<title>A Declaration for Shweta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --saffron: #FF9933;
+    --saffron: #FF7722;
     --white: #FFFDF8;
-    --green: #128807;
-    --chakra: #0B3B84;
+    --green: #0E8C4B;
+    --chakra: #17275A;
+    --gold: #C9982E;
     --ink: #2b241c;
-    --paper: #FFFBF2;
-    --paper-edge: #eaded0;
+    --paper: #FFF8ED;
+    --paper-edge: #ecdfc6;
   }
 
   *{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -32,8 +33,9 @@
     justify-content: center;
     padding: 24px;
     background:
-      radial-gradient(circle at 15% 10%, rgba(255,153,51,0.10), transparent 45%),
-      radial-gradient(circle at 85% 90%, rgba(18,136,7,0.10), transparent 45%),
+      radial-gradient(circle at 15% 8%, rgba(255,119,34,0.14), transparent 45%),
+      radial-gradient(circle at 88% 92%, rgba(14,140,79,0.14), transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(201,152,46,0.06), transparent 60%),
       var(--paper);
     font-family: 'EB Garamond', serif;
     color: var(--ink);
@@ -48,8 +50,9 @@
     border-radius: 6px;
     padding: 38px 32px 34px;
     box-shadow:
-      0 30px 60px -20px rgba(43,36,28,0.25),
-      0 0 0 1px var(--paper-edge);
+      0 30px 60px -20px rgba(43,36,28,0.28),
+      0 0 0 1px var(--paper-edge),
+      0 0 40px -18px rgba(201,152,46,0.35);
     text-align: center;
   }
 
@@ -118,6 +121,11 @@
     border-radius: 4px;
     padding: 16px 18px;
     text-align: left;
+    margin-bottom: 14px;
+  }
+
+  .article-note{
+    border-left: 3px solid var(--green);
     margin-bottom: 26px;
   }
 
@@ -143,6 +151,14 @@
     font-weight: 600;
   }
 
+  .direction{
+    font-size: 0.94rem;
+    color: var(--ink);
+    font-weight: 600;
+    margin: 0 0 24px;
+    line-height: 1.5;
+  }
+
   /* ---------- Buttons ---------- */
   .btn-stage{
     position: relative;
@@ -165,7 +181,7 @@
   }
 
   #yesBtn{
-    background: linear-gradient(135deg, var(--saffron), var(--green));
+    background: linear-gradient(135deg, var(--saffron), var(--gold) 55%, var(--green));
     color: var(--white);
     left: 50%;
     top: 18px;
@@ -176,7 +192,7 @@
 
   @keyframes pulse{
     0%, 100% { box-shadow: 0 10px 22px -8px rgba(0,0,0,0.25); }
-    50% { box-shadow: 0 10px 28px -6px rgba(255,153,51,0.55); }
+    50% { box-shadow: 0 10px 30px -6px rgba(201,152,46,0.6); }
   }
 
   #noBtn{
@@ -246,6 +262,74 @@
     margin-top: 4px;
   }
 
+  /* ---------- Social links ---------- */
+  .social-section{
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--paper-edge);
+  }
+
+  .social-heading{
+    font-family: 'Cinzel', serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--chakra);
+    margin: 0 0 16px;
+  }
+
+  .social-grid{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px 14px;
+  }
+
+  .social-item{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 62px;
+    max-width: 100%;
+    text-decoration: none;
+    background: none;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .social-icon{
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 16px -8px rgba(0,0,0,0.4);
+    transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  .social-icon svg{ width: 21px; height: 21px; }
+
+  .social-item:hover .social-icon,
+  .social-item:active .social-icon{
+    transform: translateY(-3px) scale(1.06);
+  }
+
+  .social-label{
+    font-size: 0.66rem;
+    color: #7a6e5b;
+    letter-spacing: 0.01em;
+  }
+
+  .ig-icon{ background: linear-gradient(135deg,#F58529,#DD2A7B,#8134AF,#515BD4); }
+  .li-icon{ background: #0A66C2; }
+  .wa-icon{ background: #25D366; }
+  .sc-icon{ background: #FFFC00; }
+  .em-icon{ background: linear-gradient(135deg, var(--chakra), var(--green)); }
+
   /* ---------- Confetti ---------- */
   .confetti-piece{
     position: fixed;
@@ -301,20 +385,27 @@
         </g>
       </svg>
 
-      <p class="eyebrow">On the occasion of Independence Day</p>
+      <p class="eyebrow">Independence Day</p>
       <h1>A Petition for <em>Freedom</em></h1>
       <p class="subtitle">Presented to Shweta, with hope and mild desperation</p>
 
       <div class="article">
         <span class="label">Article I</span>
-        <p>Let it be known that <span class="stamp-name">Priyanshu</span> hereby petitions for full and unconditional release from the block list, effective immediately, in the spirit of freedom this day commemorates.</p>
+        <p>Let it be known that <span class="stamp-name">Priyanshu</span> petitions for full release from the block list, effective immediately. No further conditions apply.</p>
       </div>
+
+      <div class="article article-note">
+        <span class="label">Article II, The Real Reason</span>
+        <p>I have actually worked on myself this time, not just said I would. I listen more, I react less, and I have put in the effort to become someone worth letting back in. I am not asking to be forgiven for nothing. I am asking because I think I have earned it.</p>
+      </div>
+
+      <p class="direction">Would you like to grant independence, or reject the petition?</p>
 
       <div class="btn-stage" id="stage">
         <button id="yesBtn">Grant Independence</button>
         <button id="noBtn">Reject Petition</button>
       </div>
-      <p class="hint">tap the seal of approval — the other one has plans of its own</p>
+      <p class="hint">Tap the seal of approval. The other button has plans of its own.</p>
     </div>
 
     <div id="success-section" class="hidden success">
@@ -336,12 +427,68 @@
           <line x1="8" y1="50" x2="24" y2="39"/>
         </g>
       </svg>
-      <p class="eyebrow">Granted, this day</p>
+      <p class="eyebrow">Granted</p>
       <h1>Azaadi <em>Mubarak</em> 🇮🇳</h1>
-      <p class="subtitle">Freedom granted. The republic celebrates.</p>
+      <p class="subtitle">Freedom granted, officially and for good.</p>
       <div class="signature-line">
         With gratitude, always
-        <strong>— Priyanshu</strong>
+        <strong>Priyanshu</strong>
+      </div>
+
+      <div class="social-section">
+        <p class="social-heading">Find me here</p>
+        <div class="social-grid">
+          <a class="social-item" href="https://www.instagram.com/maanapriyanshurajput/" target="_blank" rel="noopener" aria-label="Instagram">
+            <span class="social-icon ig-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="white" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="4.2" stroke="white" stroke-width="1.8"/>
+                <circle cx="17.3" cy="6.7" r="1.1" fill="white"/>
+              </svg>
+            </span>
+            <span class="social-label">Instagram</span>
+          </a>
+
+          <a class="social-item" href="https://www.linkedin.com/in/maanapriyanshurajput/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <span class="social-icon li-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="10" width="3.2" height="9" fill="white"/>
+                <circle cx="5.6" cy="6.2" r="1.8" fill="white"/>
+                <path d="M11 10h3v1.6c.6-1 1.7-1.9 3.3-1.9 2.6 0 3.7 1.7 3.7 4.4V19h-3.2v-4.4c0-1.1-.4-1.9-1.5-1.9-1 0-1.6.7-1.9 1.4-.1.3-.1.6-.1 1V19H11V10z" fill="white"/>
+              </svg>
+            </span>
+            <span class="social-label">LinkedIn</span>
+          </a>
+
+          <a class="social-item" href="https://wa.me/919102462129" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <span class="social-icon wa-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.6 20.5l4.5-1.2A8.4 8.4 0 1 0 12 3.5z" stroke="white" stroke-width="1.5"/>
+                <path d="M8.7 8.9c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4.2.4.6 1.3.6 1.4.1.1.1.3 0 .4-.1.2-.2.3-.3.4-.1.1-.3.3-.4.4-.1.1-.2.3-.1.5.2.3.7 1.2 1.6 1.9 1.1.9 2 1.3 2.3 1.4.3.1.5.1.6-.1.2-.2.7-.7.8-1 .2-.3.4-.2.6-.1.2.1 1.4.7 1.6.8.3.1.4.2.5.3 0 .2 0 .9-.4 1.4-.4.5-1.3.9-2.2.8-.9-.1-3-1.2-4.1-2.3-1.1-1.1-1.9-2.4-2.1-3.3-.2-.4-.1-.9.2-1.3z" fill="white"/>
+              </svg>
+            </span>
+            <span class="social-label">WhatsApp</span>
+          </a>
+
+          <a class="social-item" href="https://www.snapchat.com/add/priyanshu71729" target="_blank" rel="noopener" aria-label="Snapchat">
+            <span class="social-icon sc-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 4c-2.8 0-4.6 2.1-4.6 4.9 0 .8.1 1.5.2 2-.6.2-1.4.5-1.8.8-.3.2-.2.6.1.7.4.2 1 .3 1.3.5.1.4-.1.7-.5 1.1-.5.4-1.2.7-1.7.9-.4.1-.4.6 0 .8.5.2 1.3.4 1.7.4.1.3.1.5.3.7.5.5 1.5.4 2.1.3.5.5 1.4 1.1 2.9 1.1s2.4-.6 2.9-1.1c.6.1 1.6.2 2.1-.3.2-.2.2-.4.3-.7.4 0 1.2-.2 1.7-.4.4-.2.4-.7 0-.8-.5-.2-1.2-.5-1.7-.9-.4-.4-.6-.7-.5-1.1.3-.2.9-.3 1.3-.5.3-.1.4-.5.1-.7-.4-.3-1.2-.6-1.8-.8.1-.5.2-1.2.2-2C16.6 6.1 14.8 4 12 4z" stroke="black" stroke-width="1.3"/>
+              </svg>
+            </span>
+            <span class="social-label">Snapchat</span>
+          </a>
+
+          <a class="social-item" href="mailto:maanapriyanshu@gmail.com" aria-label="Email">
+            <span class="social-icon em-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="5.5" width="18" height="13" rx="2" stroke="white" stroke-width="1.6"/>
+                <path d="M4 7l8 5.8L20 7" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="social-label">Email</span>
+          </a>
+        </div>
       </div>
     </div>
   </main>
@@ -389,7 +536,7 @@
   });
 
   function launchConfetti(){
-    const colors = ['#FF9933', '#FFFDF8', '#128807', '#0B3B84'];
+    const colors = ['#FF7722', '#C9982E', '#0E8C4B', '#17275A', '#FFFDF8'];
     const count = 70;
     for (let i = 0; i < count; i++){
       setTimeout(() => {
